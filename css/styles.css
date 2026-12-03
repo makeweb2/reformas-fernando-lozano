@@ -441,6 +441,9 @@ p { margin: 0 0 1em; }
   .cta-band__actions, .cta-band__actions .btn { width: 100%; }
   .footer__bottom { flex-direction: column; }
 
+  .ba__pin { padding-bottom: 84px; }
+  .ba__stage { height: calc(100svh - var(--header-h) - 300px); min-height: 260px; }
+
   .mobilebar {
     display: grid; grid-template-columns: 1fr 1fr 1.2fr; gap: 6px;
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
