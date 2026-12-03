@@ -16,7 +16,7 @@ const PROYECTOS = [
     servicio: 'Pulidos y cristalizados',
     antes: 'img/obras/marmol-antes.webp',
     despues: 'img/obras/marmol-despues.webp',
-    ar: 497 / 802, pos: 'center 30%'
+    ar: 497 / 707, pos: 'center center'
   },
   {
     titulo: 'Cambio a plato de ducha',
@@ -24,7 +24,7 @@ const PROYECTOS = [
     servicio: 'Fontanería',
     antes: 'img/obras/ducha-antes.webp',
     despues: 'img/obras/ducha-despues.webp',
-    ar: 0.5, pos: 'center center'
+    ar: 358 / 747, pos: 'center center'
   },
   {
     titulo: 'Pintura de suelo industrial',
@@ -32,7 +32,7 @@ const PROYECTOS = [
     servicio: 'Pintura de suelos',
     antes: 'img/obras/suelo-antes.webp',
     despues: 'img/obras/suelo-despues.webp',
-    ar: 497 / 730, pos: 'center top'
+    ar: 497 / 595, pos: 'center center'
   },
   {
     titulo: 'Rehabilitación de portal y zócalo',
@@ -40,7 +40,7 @@ const PROYECTOS = [
     servicio: 'Reformas en general',
     antes: 'img/obras/fachada-antes.webp',
     despues: 'img/obras/fachada-despues.webp',
-    ar: 0.5, pos: 'center top'
+    ar: 372 / 733, pos: 'center center'
   },
   {
     titulo: 'Pintura interior de iglesia',
@@ -48,7 +48,7 @@ const PROYECTOS = [
     servicio: 'Pintura y alisados',
     antes: 'img/obras/iglesia-antes.webp',
     despues: 'img/obras/iglesia-despues.webp',
-    ar: 1.9, pos: 'center top'
+    ar: 2.6, pos: 'center center'
   }
 ];
 
@@ -252,7 +252,7 @@ if (!hasGSAP) {
     const n = slides.length;
 
     gsap.set(slides, { '--p': '0%' });
-    gsap.set(frames.slice(1), { yPercent: 115, rotate: 4, autoAlpha: 1 });
+    gsap.set(frames.slice(1), { yPercent: 40, rotate: 4, scale: .92, autoAlpha: 0 });
     gsap.set(texts.slice(1), { autoAlpha: 0, y: 24 });
     gsap.set(slides, { zIndex: i => i + 1 });
 
@@ -268,7 +268,7 @@ if (!hasGSAP) {
       if (i < n - 1) {
         const at = baTl.duration();
         baTl.to(frames[i], { scale: .86, autoAlpha: 0, duration: .7, ease: 'power2.in' }, at);
-        baTl.to(frames[i + 1], { yPercent: 0, rotate: 0, duration: .8, ease: 'power3.out' }, at + .1);
+        baTl.to(frames[i + 1], { yPercent: 0, rotate: 0, scale: 1, autoAlpha: 1, duration: .8, ease: 'power3.out' }, at + .1);
         baTl.to(texts[i], { autoAlpha: 0, y: -24, duration: .35 }, at);
         baTl.to(texts[i + 1], { autoAlpha: 1, y: 0, duration: .45, ease: 'power2.out' }, at + .35);
       }
