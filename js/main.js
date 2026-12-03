@@ -52,6 +52,7 @@ const PROYECTOS = [
   }
 ];
 
+const IMG_VERSION = 3; // súbelo si cambias alguna foto, para evitar la caché
 const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 const root = document.documentElement;
 const $ = (s, c = document) => c.querySelector(s);
@@ -104,11 +105,11 @@ PROYECTOS.forEach((p, i) => {
   slide.innerHTML = `
     <div class="ba-slide__frame${p.ar > 1 ? ' is-wide' : ''}" style="--ar:${p.ar}">
       <div class="ba-slide__img ba-slide__before">
-        <img src="${p.antes}" alt="Antes: ${p.titulo}" loading="${i === 0 ? 'eager' : 'lazy'}" style="object-position:${p.pos}">
+        <img src="${p.antes}?v=${IMG_VERSION}" alt="Antes: ${p.titulo}" loading="${i === 0 ? 'eager' : 'lazy'}" style="object-position:${p.pos}">
         <span class="ba-slide__tag ba-slide__tag--before">Antes</span>
       </div>
       <div class="ba-slide__img ba-slide__after">
-        <img src="${p.despues}" alt="Después: ${p.titulo}" loading="${i === 0 ? 'eager' : 'lazy'}" style="object-position:${p.pos}">
+        <img src="${p.despues}?v=${IMG_VERSION}" alt="Después: ${p.titulo}" loading="${i === 0 ? 'eager' : 'lazy'}" style="object-position:${p.pos}">
         <span class="ba-slide__tag ba-slide__tag--after">Después</span>
       </div>
       <div class="ba-slide__divider"><span class="ba-slide__knob">${ARROWS}</span></div>
