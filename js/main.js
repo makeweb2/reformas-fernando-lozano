@@ -278,7 +278,7 @@ if (!hasGSAP) {
 
     const setActive = time => {
       let idx = 0;
-      starts.forEach((s, i) => { if (time >= s - .001) idx = i; });
+      starts.forEach((s, i) => { if (time >= s - .55) idx = i; }); // coincide con el cambio de texto
       dots.forEach((d, i) => {
         d.classList.toggle('is-active', i === idx);
         d.classList.toggle('is-done', i < idx);
