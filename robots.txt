@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /admin/
+Sitemap: https://makeweb2.github.io/reformas-fernando-lozano/sitemap.xml

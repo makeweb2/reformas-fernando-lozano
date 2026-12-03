@@ -1,0 +1,495 @@
+{
+  "assetVersion": 7,
+  "negocio": {
+    "nombre": "Reformas Fernando Lozano",
+    "telefono": "648 86 70 87",
+    "whatsapp": "34648867087",
+    "calle": "C. de la Esperanza, 11",
+    "cp": "03004",
+    "ciudad": "Alicante",
+    "maps": "https://www.google.com/maps/search/?api=1&query=Reformas+Fernando+Lozano+C.+de+la+Esperanza+11+03004+Alicante",
+    "aviso": "Atendemos hasta las 20:00",
+    "horario": "Cierre a las 20:00",
+    "anios": "30",
+    "nota": "5,0",
+    "urlWeb": "https://makeweb2.github.io/reformas-fernando-lozano/"
+  },
+  "hero": {
+    "eyebrow": "Empresa de reformas en Alicante",
+    "titulo": "Reformas con 30 años de oficio. Bien hechas, a la primera.",
+    "lead": "Reformas integrales, pulido de mármol y terrazo, pintura, fontanería, pladur, impermeabilización y carpintería. Un mismo equipo de principio a fin.",
+    "checks": [
+      "Visita y medición en tu obra",
+      "Presupuesto por partidas antes de empezar",
+      "Trabajo limpio y ordenado"
+    ]
+  },
+  "empresa": {
+    "titulo": "Construcción, pintura, suelos y pulidos",
+    "parrafos": [
+      "Reformas Fernando Lozano es una empresa de reformas de Alicante con 30 años de experiencia. Nos encargamos de la obra de principio a fin, con un mismo equipo para albañilería, pintura, suelos, fontanería, pladur y carpintería.",
+      "Así tienes un único interlocutor, un único presupuesto y nadie a quien coordinar."
+    ]
+  },
+  "citas": {
+    "franjas": [
+      {
+        "nombre": "Mañana",
+        "detalle": "Primera hora a mediodía"
+      },
+      {
+        "nombre": "Tarde",
+        "detalle": "Hasta las 20:00"
+      }
+    ],
+    "diasCerrados": [
+      0
+    ],
+    "diasVista": 12
+  },
+  "servicios": [
+    {
+      "slug": "reformas-integrales",
+      "icon": "casa",
+      "corto": "Reformas en general",
+      "h1": "Reformas integrales y parciales en Alicante",
+      "opcion": "Reforma integral o parcial",
+      "tarjeta": "Viviendas, locales, portales y comunidades: baños, cocinas, paredes y suelos.",
+      "lead": "Coordinamos toda la obra con un mismo equipo: albañilería, alicatados, suelos, pintura, fontanería y carpintería. Para viviendas, locales, portales y comunidades de vecinos.",
+      "incluye": [
+        "Reforma de baños y cocinas",
+        "Rehabilitación de portales y zócalos",
+        "Alicatados y solados",
+        "Albañilería y redistribución de espacios",
+        "Coordinación de todos los oficios",
+        "Retirada de escombros y limpieza final"
+      ],
+      "precios": [
+        {
+          "concepto": "Reforma integral de vivienda",
+          "unidad": "según proyecto",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Reforma de baño",
+          "unidad": "por baño",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Reforma de cocina",
+          "unidad": "por cocina",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Alicatado y solado",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Rehabilitación de portal y zócalo",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "img/obras/fachada-despues.webp",
+      "imgAlt": "Portal rehabilitado con zócalo nuevo",
+      "caso": "fachada",
+      "desc": "Reformas integrales y parciales en Alicante: baños, cocinas, portales y locales. 30 años de experiencia. Pide cita para visita y presupuesto.",
+      "precioDesde": "Por especificar"
+    },
+    {
+      "slug": "pulido-marmol-terrazo",
+      "icon": "pulido",
+      "corto": "Pulidos de mármol y terrazo",
+      "h1": "Pulido de mármol, terrazo y hormigón en Alicante",
+      "opcion": "Pulido de mármol, terrazo u hormigón",
+      "tarjeta": "Pulido, abrillantado y cristalizado de mármol, terrazo y hormigón.",
+      "lead": "Recuperamos el brillo de suelos desgastados, rayados o manchados. Reparamos piezas dañadas, pulimos y cristalizamos para un acabado uniforme y duradero.",
+      "incluye": [
+        "Pulido y abrillantado de mármol",
+        "Pulido de terrazo",
+        "Hormigón pulido",
+        "Cristalizado",
+        "Reposición de piezas rotas",
+        "Protección de muebles y zonas cercanas"
+      ],
+      "precios": [
+        {
+          "concepto": "Pulido y abrillantado de mármol",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Pulido de terrazo",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Hormigón pulido",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Cristalizado",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Reposición de piezas",
+          "unidad": "por pieza",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "img/obras/marmol-despues.webp",
+      "imgAlt": "Suelo de mármol reparado y pulido",
+      "caso": "marmol",
+      "desc": "Pulido y cristalizado de mármol, terrazo y hormigón en Alicante. Reparación de piezas y abrillantado. Pide cita para presupuesto.",
+      "precioDesde": "Por especificar"
+    },
+    {
+      "slug": "pintura-alisados",
+      "icon": "rodillo",
+      "corto": "Pintura y alisados",
+      "h1": "Pintura y alisado de paredes en Alicante",
+      "opcion": "Pintura y alisados",
+      "tarjeta": "Quitar gotelé, alisado de paredes y pintura interior y exterior.",
+      "lead": "Quitamos el gotelé y dejamos las paredes lisas, preparadas y pintadas. Viviendas, comunidades y grandes espacios, también trabajos en altura.",
+      "incluye": [
+        "Alisado de paredes y eliminación de gotelé",
+        "Pintura interior",
+        "Pintura exterior y fachadas",
+        "Techos y espacios de gran altura",
+        "Reparación de grietas y desconchados",
+        "Protección de suelos y mobiliario"
+      ],
+      "precios": [
+        {
+          "concepto": "Alisado de paredes / quitar gotelé",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Pintura interior",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Pintura exterior y fachadas",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Techos y gran altura",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Reparación de grietas",
+          "unidad": "según trabajo",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "img/obras/iglesia-despues.webp",
+      "imgAlt": "Interior de iglesia recién pintado",
+      "caso": "iglesia",
+      "desc": "Pintores en Alicante: alisado de paredes, quitar gotelé y pintura interior y exterior. 30 años de experiencia.",
+      "precioDesde": "Por especificar"
+    },
+    {
+      "slug": "fontaneria",
+      "icon": "gota",
+      "corto": "Fontanería",
+      "h1": "Fontanería y cambio a plato de ducha en Alicante",
+      "opcion": "Fontanería y sanitarios",
+      "tarjeta": "Instalación de sanitarios y cambio de bañera o pie de ducha por plato de ducha.",
+      "lead": "Cambiamos la bañera o el pie de ducha por un plato de ducha, instalamos sanitarios y renovamos la instalación para un baño más cómodo y seguro.",
+      "incluye": [
+        "Cambio de bañera por plato de ducha",
+        "Cambio de pie de ducha",
+        "Instalación de inodoro, lavabo y bidé",
+        "Mamparas y grifería",
+        "Reparación de fugas",
+        "Remates de alicatado tras la instalación"
+      ],
+      "precios": [
+        {
+          "concepto": "Cambio de bañera por plato de ducha",
+          "unidad": "por unidad",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Cambio de pie de ducha",
+          "unidad": "por unidad",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Instalación de sanitario",
+          "unidad": "por unidad",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Mampara",
+          "unidad": "por unidad",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Reparación de fugas",
+          "unidad": "según trabajo",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "img/obras/ducha-despues.webp",
+      "imgAlt": "Plato de ducha nuevo con mampara",
+      "caso": "ducha",
+      "desc": "Fontanería en Alicante: cambio de bañera por plato de ducha, instalación de sanitarios, mamparas y reparación de fugas.",
+      "precioDesde": "Por especificar"
+    },
+    {
+      "slug": "pladur-aislamiento-acustico",
+      "icon": "capas",
+      "corto": "Pladur y aislamiento acústico",
+      "h1": "Pladur y aislamiento acústico en Alicante",
+      "opcion": "Pladur y aislamiento acústico",
+      "tarjeta": "Tabiques, falsos techos y trasdosados. Aislamiento acústico de paredes y techos.",
+      "lead": "Levantamos tabiques, falsos techos y trasdosados de pladur, y aislamos paredes y techos para reducir el ruido entre estancias y con los vecinos.",
+      "incluye": [
+        "Tabiques y divisiones de pladur",
+        "Falsos techos",
+        "Trasdosados de paredes",
+        "Aislamiento acústico",
+        "Huecos para iluminación",
+        "Pintura y acabado final"
+      ],
+      "precios": [
+        {
+          "concepto": "Tabique de pladur",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Falso techo",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Trasdosado",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Aislamiento acústico",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "",
+      "imgAlt": "",
+      "caso": "",
+      "desc": "Pladur en Alicante: tabiques, falsos techos, trasdosados y aislamiento acústico de paredes y techos.",
+      "precioDesde": "Por especificar"
+    },
+    {
+      "slug": "impermeabilizacion",
+      "icon": "paraguas",
+      "corto": "Tela asfáltica y clorocaucho",
+      "h1": "Impermeabilización con tela asfáltica, clorocaucho y fibra",
+      "opcion": "Impermeabilización de terraza o cubierta",
+      "tarjeta": "Terrazas, cubiertas y azoteas sin goteras ni humedades.",
+      "lead": "Impermeabilizamos terrazas, cubiertas y azoteas con tela asfáltica, clorocaucho y fibra para acabar con filtraciones, goteras y humedades.",
+      "incluye": [
+        "Tela asfáltica en cubiertas y terrazas",
+        "Pintura de clorocaucho",
+        "Impermeabilización con fibra",
+        "Tratamiento de filtraciones y goteras",
+        "Revisión de desagües y puntos críticos",
+        "Limpieza y preparación del soporte"
+      ],
+      "precios": [
+        {
+          "concepto": "Tela asfáltica",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Clorocaucho",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Impermeabilización con fibra",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Tratamiento de filtraciones",
+          "unidad": "según trabajo",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "",
+      "imgAlt": "",
+      "caso": "",
+      "desc": "Impermeabilización en Alicante con tela asfáltica, clorocaucho y fibra. Terrazas, cubiertas y azoteas.",
+      "precioDesde": "Por especificar"
+    },
+    {
+      "slug": "pintura-suelos-poliuretano",
+      "icon": "suelo",
+      "corto": "Pintura de suelos",
+      "h1": "Pintura de suelos y poliuretano en Alicante",
+      "opcion": "Pintura de suelos / poliuretano",
+      "tarjeta": "Suelos de exposiciones, naves y garajes con acabado en poliuretano.",
+      "lead": "Pintamos y sellamos suelos de hormigón con acabados resistentes, brillantes y fáciles de limpiar, para exposiciones, locales, naves y garajes.",
+      "incluye": [
+        "Preparación y reparación del hormigón",
+        "Pintura de suelos",
+        "Acabados en poliuretano",
+        "Suelos de exposiciones y locales",
+        "Garajes y naves",
+        "Señalización de zonas"
+      ],
+      "precios": [
+        {
+          "concepto": "Pintura de suelo de hormigón",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Acabado en poliuretano",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Suelo de exposición o local",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Garaje o nave",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "img/obras/suelo-despues.webp",
+      "imgAlt": "Suelo de nave pintado en gris",
+      "caso": "suelo",
+      "desc": "Pintura de suelos en Alicante: exposiciones, naves y garajes con acabado en poliuretano.",
+      "precioDesde": "Por especificar"
+    },
+    {
+      "slug": "carpinteria",
+      "icon": "puerta",
+      "corto": "Carpintería",
+      "h1": "Carpintería en Alicante: puertas blindadas, de interior y tarimas",
+      "opcion": "Carpintería, puertas o tarima",
+      "tarjeta": "Puertas blindadas, puertas de interior y colocación de tarimas.",
+      "lead": "Instalamos y sustituimos puertas y colocamos tarimas para renovar tu casa con acabados de calidad y bien ajustados.",
+      "incluye": [
+        "Puertas blindadas",
+        "Puertas de interior",
+        "Tarimas y suelos de madera",
+        "Rodapiés y remates",
+        "Ajuste y reparación de puertas",
+        "Retirada de las puertas antiguas"
+      ],
+      "precios": [
+        {
+          "concepto": "Puerta blindada",
+          "unidad": "por unidad",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Puerta de interior",
+          "unidad": "por unidad",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Tarima",
+          "unidad": "€/m²",
+          "precio": "Por especificar"
+        },
+        {
+          "concepto": "Ajuste o reparación de puerta",
+          "unidad": "por unidad",
+          "precio": "Por especificar"
+        }
+      ],
+      "img": "",
+      "imgAlt": "",
+      "caso": "",
+      "desc": "Carpintería en Alicante: puertas blindadas, puertas de interior, tarimas y ajuste de puertas.",
+      "precioDesde": "Por especificar"
+    }
+  ],
+  "casos": [
+    {
+      "id": "marmol",
+      "titulo": "Reparación de suelo de mármol",
+      "servicio": "pulido-marmol-terrazo",
+      "forma": "v",
+      "texto": "Zona del portal levantada y con piezas rotas. Rellenamos, colocamos piezas nuevas y pulimos todo el suelo para igualar el acabado."
+    },
+    {
+      "id": "ducha",
+      "titulo": "Cambio a plato de ducha",
+      "servicio": "fontaneria",
+      "forma": "v",
+      "texto": "Retiramos el antiguo pie de ducha, preparamos la base e instalamos plato de ducha nuevo con mampara de cristal."
+    },
+    {
+      "id": "suelo",
+      "titulo": "Pintura de suelo industrial",
+      "servicio": "pintura-suelos-poliuretano",
+      "forma": "v",
+      "texto": "Suelo de hormigón manchado y agrietado. Reparado y pintado con un acabado brillante, resistente y fácil de limpiar."
+    },
+    {
+      "id": "fachada",
+      "titulo": "Rehabilitación de portal y zócalo",
+      "servicio": "reformas-integrales",
+      "forma": "v",
+      "texto": "Paredes de la entrada deterioradas. Saneamos el soporte y colocamos un zócalo nuevo que protege y renueva la fachada."
+    },
+    {
+      "id": "iglesia",
+      "titulo": "Pintura interior de iglesia",
+      "servicio": "pintura-alisados",
+      "forma": "h",
+      "texto": "Pintura en altura de paredes y techos en un espacio de gran volumen, protegiendo todo el mobiliario durante la obra."
+    }
+  ],
+  "resenas": [
+    {
+      "nombre": "Ana María Lozano Martínez",
+      "inicial": "A",
+      "color": "#2a9d7f",
+      "texto": "Muy recomendable, me hizo un buen trabajo de reforma: el baño, paredes, pintura y cristalizado.",
+      "fecha": "Hace un mes"
+    },
+    {
+      "nombre": "Victoriano Castaño Amat “Víctor”",
+      "inicial": "V",
+      "color": "#16324f",
+      "texto": "Gran profesional y mejor persona. Trabajo limpio y bien hecho. ¡Sí señor! 👌🏽",
+      "fecha": "Hace un mes"
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": "Pides cita",
+      "texto": "Rellenas el formulario o nos llamas. Eliges el día y la franja que mejor te vienen."
+    },
+    {
+      "titulo": "Visita y medición",
+      "texto": "Vemos el espacio, tomamos medidas y te asesoramos sobre materiales y acabados."
+    },
+    {
+      "titulo": "Presupuesto detallado",
+      "texto": "Recibes el presupuesto por partidas antes de empezar ningún trabajo."
+    },
+    {
+      "titulo": "Obra y entrega",
+      "texto": "Trabajamos ordenados, dejamos todo limpio y revisamos contigo el resultado."
+    }
+  ]
+}
