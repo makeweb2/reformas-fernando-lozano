@@ -271,11 +271,11 @@ export function renderSite(D) {
     return `
               <div class="case__imgs case__imgs--${k.forma === 'h' ? 'h' : 'v'}">
                 <figure class="case__fig">
-                  <img src="${c.a(ver(`img/obras/${k.id}-antes.webp`))}" alt="Antes: ${esc(k.titulo)}" loading="${load}" decoding="async">
+                  <img src="${c.a(ver(k.antes || `img/obras/${k.id}-antes.webp`))}" alt="Antes: ${esc(k.titulo)}" loading="${load}" decoding="async">
                   <figcaption class="case__label case__label--antes">Antes</figcaption>
                 </figure>
                 <figure class="case__fig">
-                  <img src="${c.a(ver(`img/obras/${k.id}-despues.webp`))}" alt="Después: ${esc(k.titulo)}" loading="${load}" decoding="async">
+                  <img src="${c.a(ver(k.despues || `img/obras/${k.id}-despues.webp`))}" alt="Después: ${esc(k.titulo)}" loading="${load}" decoding="async">
                   <figcaption class="case__label case__label--despues">Después</figcaption>
                 </figure>
               </div>`;
@@ -305,7 +305,7 @@ export function renderSite(D) {
             <span class="svc-card__more">Ver servicio y precios ${arrow()}</span>
           </a>`).join('');
 
-    const casos = D.casos.filter(k => SV[k.servicio] || true);
+    const casos = D.casos;
     const tabs = casos.map((k, i) => `
               <button class="cases__tab${i === 0 ? ' is-active' : ''}" type="button" role="tab" id="tab-${esc(k.id)}" aria-controls="panel-${esc(k.id)}" aria-selected="${i === 0}"${i === 0 ? '' : ' tabindex="-1"'}>
                 <span class="cases__tab-num">${pad(i + 1)}</span>
@@ -328,7 +328,7 @@ export function renderSite(D) {
             </div>`).join('');
 
     const thumbs = casos.slice(0, 3).map(k =>
-      `<a class="hero__thumb" href="#trabajos" aria-label="Ver trabajo: ${esc(k.titulo)}"><img src="${c.a(ver(`img/obras/${k.id}-despues.webp`))}" alt="" width="56" height="56" decoding="async"></a>`).join('');
+      `<a class="hero__thumb" href="#trabajos" aria-label="Ver trabajo: ${esc(k.titulo)}"><img src="${c.a(ver(k.despues || `img/obras/${k.id}-despues.webp`))}" alt="" width="56" height="56" decoding="async"></a>`).join('');
 
     return head(c, `Reformas en ${N.ciudad} | ${N.nombre} · ${N.anios} años de experiencia`,
       `Empresa de reformas en ${N.ciudad} con ${N.anios} años de experiencia: reformas integrales, pulido de mármol y terrazo, pintura, fontanería, pladur, impermeabilización y carpintería. Pide cita: ${N.telefono}.`) + `

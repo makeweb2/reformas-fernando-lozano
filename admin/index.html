@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panel · Reformas Fernando Lozano</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M32 3 57 11v19c0 16-11 27-25 31C18 57 7 46 7 30V11z' fill='%2316324f'/%3E%3Cpath d='M22 42 42 22M22 22l6 6M36 36l6 6' stroke='%235fd0a9' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="stylesheet" href="admin.css?v=1">
+</head>
+<body>
+  <!-- ============ ACCESO ============ -->
+  <section class="login" id="login" hidden>
+    <div class="login__card">
+      <div class="login__brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 11v19c0 16-11 27-25 31C18 57 7 46 7 30V11z" fill="#16324f"/><path d="M22 42 42 22M22 22l6 6M36 36l6 6" stroke="#5fd0a9" stroke-width="5" stroke-linecap="round"/></svg>
+        <div><strong>Panel de la web</strong><span>Reformas Fernando Lozano</span></div>
+      </div>
+      <form id="loginForm" class="stack">
+        <label class="f">
+          <span class="f__l">Clave de acceso (token de GitHub)</span>
+          <input type="password" id="tokenInput" autocomplete="current-password" placeholder="github_pat_…" required>
+        </label>
+        <label class="chk"><input type="checkbox" id="rememberInput" checked> Recordar en este dispositivo</label>
+        <p class="msg msg--err" id="loginError" hidden></p>
+        <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+      </form>
+
+      <details class="help">
+        <summary>¿Cómo consigo la clave? (solo la primera vez)</summary>
+        <ol>
+          <li>Entra en GitHub con la cuenta <strong>makeweb2</strong> y abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear token</a>.</li>
+          <li>Ponle un nombre (p. ej. <em>Panel web</em>) y una caducidad.</li>
+          <li>En <em>Repository access</em> elige <em>Only select repositories</em> → <strong>reformas-fernando-lozano</strong>.</li>
+          <li>En <em>Permissions → Repository permissions</em> pon <strong>Contents: Read and write</strong> (y, si quieres ver el estado de publicación, <strong>Pages: Read</strong>).</li>
+          <li>Pulsa <em>Generate token</em>, cópialo y pégalo aquí.</li>
+        </ol>
+      </details>
+
+      <details class="help">
+        <summary>Opciones avanzadas</summary>
+        <div class="grid2">
+          <label class="f"><span class="f__l">Usuario/organización</span><input id="cfgOwner"></label>
+          <label class="f"><span class="f__l">Repositorio</span><input id="cfgRepo"></label>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <!-- ============ PANEL ============ -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <div class="side__brand">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3 57 11v19c0 16-11 27-25 31C18 57 7 46 7 30V11z" fill="#2a9d7f"/><path d="M22 42 42 22M22 22l6 6M36 36l6 6" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>
+        <div><strong>Panel</strong><span>Reformas F. Lozano</span></div>
+      </div>
+      <nav class="side__nav" id="sideNav"></nav>
+      <div class="side__foot">
+        <a id="viewSite" href="#" target="_blank" rel="noopener">Ver la web ↗</a>
+        <button type="button" id="logout">Salir</button>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="bar">
+        <div>
+          <h1 id="sectionTitle">—</h1>
+          <p id="sectionHint" class="bar__hint"></p>
+        </div>
+        <div class="bar__actions">
+          <span class="status" id="status" data-state="clean">Sin cambios</span>
+          <button class="btn btn--ghost" type="button" id="btnDiscard" disabled>Descartar</button>
+          <button class="btn btn--ghost" type="button" id="btnPreview">Vista previa</button>
+          <button class="btn btn--primary" type="button" id="btnPublish" disabled>Publicar cambios</button>
+        </div>
+      </header>
+      <main class="content" id="content"></main>
+    </div>
+  </div>
+
+  <!-- ============ VISTA PREVIA ============ -->
+  <div class="modal" id="preview" hidden>
+    <div class="modal__bar">
+      <select id="previewPage" aria-label="Página"></select>
+      <div class="seg" role="group" aria-label="Dispositivo">
+        <button type="button" data-device="desktop" class="is-on">Ordenador</button>
+        <button type="button" data-device="mobile">Móvil</button>
+      </div>
+      <button class="btn btn--primary" type="button" id="previewClose">Cerrar</button>
+    </div>
+    <div class="modal__stage"><iframe id="previewFrame" title="Vista previa" sandbox="allow-scripts allow-popups"></iframe></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <div class="loading" id="loading" hidden><span class="spinner"></span><p id="loadingText">Cargando…</p></div>
+
+  <script type="module" src="admin.js?v=1"></script>
+</body>
+</html>
