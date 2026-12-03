@@ -84,16 +84,17 @@ export function renderSite(D) {
   <link rel="canonical" href="${esc(N.urlWeb)}${c.isIndex ? '' : esc(c.path)}">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(desc)}">
-  <meta property="og:image" content="${esc(N.urlWeb)}img/esencia.png">
+  <meta property="og:image" content="${esc(N.urlWeb)}img/esencia.jpg">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap"></noscript>
   <link rel="stylesheet" href="${c.a(ver('css/styles.css'))}">
   <script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'HomeAndConstructionBusiness', name: N.nombre,
-    telephone: `+34 ${N.telefono}`, url: N.urlWeb, image: `${N.urlWeb}img/esencia.png`,
+    telephone: `+34 ${N.telefono}`, url: N.urlWeb, image: `${N.urlWeb}img/esencia.jpg`,
     address: { '@type': 'PostalAddress', streetAddress: N.calle, postalCode: N.cp, addressLocality: N.ciudad, addressRegion: 'Alicante', addressCountry: 'ES' },
     areaServed: N.ciudad, ...extra
   }).replace(/</g, '\\u003c')}</script>
@@ -328,7 +329,7 @@ export function renderSite(D) {
             </div>`).join('');
 
     const thumbs = casos.slice(0, 3).map(k =>
-      `<a class="hero__thumb" href="#trabajos" aria-label="Ver trabajo: ${esc(k.titulo)}"><img src="${c.a(ver(k.despues || `img/obras/${k.id}-despues.webp`))}" alt="" width="56" height="56" decoding="async"></a>`).join('');
+      `<a class="hero__thumb" href="#trabajos" aria-label="Ver trabajo: ${esc(k.titulo)}"><img src="${c.a(ver(k.despues || `img/obras/${k.id}-despues.webp`))}" alt="" width="56" height="56" decoding="async" fetchpriority="low"></a>`).join('');
 
     return head(c, `Reformas en ${N.ciudad} | ${N.nombre} · ${N.anios} años de experiencia`,
       `Empresa de reformas en ${N.ciudad} con ${N.anios} años de experiencia: reformas integrales, pulido de mármol y terrazo, pintura, fontanería, pladur, impermeabilización y carpintería. Pide cita: ${N.telefono}.`) + `

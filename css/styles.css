@@ -545,7 +545,14 @@ a.topbar__item:hover { color: #fff; }
   .cform__row { grid-template-columns: 1fr; }
   .days { grid-template-columns: repeat(4, 1fr); }
   .slots { grid-template-columns: 1fr; }
-  .price-table td:nth-child(2) { white-space: normal; }
+  .price-table thead { display: none; }
+  .price-table, .price-table tbody { display: block; }
+  .price-table tr { display: grid; grid-template-columns: 1fr auto; gap: .15rem 1rem; padding: .8rem 0; border-bottom: 1px solid var(--line); }
+  .price-table th, .price-table td { padding: 0; border: 0; }
+  .price-table tbody th { grid-column: 1 / -1; }
+  .price-table td.price { text-align: right; }
+  .footer ul { gap: .2rem; }
+  .footer ul a { display: inline-block; padding: .35rem 0; }
   .pager a span { font-size: .92rem; }
   .footer__grid { grid-template-columns: 1fr; }
   .footer__bottom { flex-direction: column; }
