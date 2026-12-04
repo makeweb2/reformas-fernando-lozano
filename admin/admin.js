@@ -72,6 +72,45 @@ const setP = (o, p, v) => {
 };
 
 /* ---------- Acceso ---------- */
+// El token de GitHub se guarda cifrado con la contraseña en data/acceso.json
+const ACCESS_PATH = 'data/acceso.json';
+const ITER = 600000;
+let access = null;      // token cifrado publicado
+let setupMode = false;  // primera configuración o cambio de token/contraseña
+
+const toB64 = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+const fromB64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pass, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: iter, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function encryptToken(value, pass) {
+  const salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+  const data = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await deriveKey(pass, salt, ITER), new TextEncoder().encode(value));
+  return { iter: ITER, salt: toB64(salt), iv: toB64(iv), data: toB64(data) };
+}
+async function decryptToken(a, pass) {
+  const data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: fromB64(a.iv) }, await deriveKey(pass, fromB64(a.salt), a.iter), fromB64(a.data));
+  return new TextDecoder().decode(data);
+}
+async function saveAccess(pass) {
+  const next = await encryptToken(token, pass);
+  let sha;
+  try { sha = (await gh(`${repoPath()}/contents/${ACCESS_PATH}?ref=${cfg.branch}&t=${Date.now()}`)).sha; }
+  catch (err) { if (err.status !== 404) throw err; }
+  await gh(`${repoPath()}/contents/${ACCESS_PATH}`, {
+    method: 'PUT',
+    body: JSON.stringify({ message: 'Configurar acceso al panel', content: btoa(JSON.stringify(next)), branch: cfg.branch, ...(sha ? { sha } : {}) })
+  });
+  access = next;
+}
+function setMode(setup) {
+  setupMode = setup;
+  $('#tokenRow').hidden = $('#tokenHelp').hidden = !setup;
+  $('#reconfig').hidden = setup;
+  $('#passLabel').textContent = setup ? 'Contraseña que quieres usar' : 'Contraseña';
+}
+$('#reconfig').addEventListener('click', () => { setMode(true); $('#tokenInput').focus(); });
 function showLogin(error) {
   $('#app').hidden = true;
   $('#login').hidden = false;
@@ -79,21 +118,37 @@ function showLogin(error) {
   $('#cfgRepo').value = cfg.repo;
   $('#loginError').hidden = !error;
   if (error) $('#loginError').textContent = error;
-  $('#tokenInput').focus();
+  $(setupMode ? '#tokenInput' : '#passInput').focus();
 }
 
 $('#loginForm').addEventListener('submit', async e => {
   e.preventDefault();
-  token = $('#tokenInput').value.trim();
+  const pass = $('#passInput').value;
   cfg.owner = $('#cfgOwner').value.trim() || DEF.owner;
   cfg.repo = $('#cfgRepo').value.trim() || DEF.repo;
   localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
-  const ok = await start();
-  if (ok) {
-    const store = $('#rememberInput').checked ? localStorage : sessionStorage;
-    store.setItem(TOKEN_KEY, token);
-    $('#tokenInput').value = '';
+  if (setupMode) {
+    token = $('#tokenInput').value.trim();
+    if (!token) { showLogin('Pega el token de GitHub.'); return; }
+  } else {
+    loading(true, 'Comprobando contraseña…');
+    try { token = await decryptToken(access, pass); }
+    catch { showLogin('Contraseña incorrecta.'); return; }
+    finally { loading(false); }
   }
+  if (!await start()) return;
+  if (setupMode) {
+    try {
+      await saveAccess(pass);
+      setMode(false);
+      toast('Contraseña configurada. En 1–2 minutos podrás entrar con ella desde cualquier dispositivo.', false, 10000);
+    } catch (err) {
+      toast(`No se pudo guardar la contraseña: ${ea(err.message)}. Sal y vuelve a intentarlo.`, true, 10000);
+    }
+  }
+  const store = $('#rememberInput').checked ? localStorage : sessionStorage;
+  store.setItem(TOKEN_KEY, token);
+  $('#tokenInput').value = $('#passInput').value = '';
 });
 
 $('#logout').addEventListener('click', () => {
@@ -667,4 +722,15 @@ async function waitForPages(sha) {
 }
 
 /* ---------- Inicio ---------- */
-if (token) start(); else showLogin();
+async function init() {
+  let failed = '';
+  try {
+    const r = await fetch(`../${ACCESS_PATH}?t=${Date.now()}`, { cache: 'no-store' });
+    if (r.ok) access = await r.json();
+    else if (r.status !== 404) failed = 'No se pudo cargar el acceso. Recarga la página.';
+  } catch { failed = 'No se pudo cargar el acceso. Recarga la página.'; }
+  setMode(!access && !failed);
+  if (token && await start()) return;
+  if (!token) showLogin(failed);
+}
+init();

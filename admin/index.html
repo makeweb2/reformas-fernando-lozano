@@ -20,17 +20,22 @@
         <div><strong>Panel de la web</strong><span>Reformas Fernando Lozano</span></div>
       </div>
       <form id="loginForm" class="stack">
+        <label class="f" id="tokenRow" hidden>
+          <span class="f__l">Token de GitHub (solo la primera vez)</span>
+          <input type="password" id="tokenInput" autocomplete="off" placeholder="github_pat_…">
+        </label>
         <label class="f">
-          <span class="f__l">Clave de acceso (token de GitHub)</span>
-          <input type="password" id="tokenInput" autocomplete="current-password" placeholder="github_pat_…" required>
+          <span class="f__l" id="passLabel">Contraseña</span>
+          <input type="password" id="passInput" autocomplete="current-password" required>
         </label>
         <label class="chk"><input type="checkbox" id="rememberInput" checked> Recordar en este dispositivo</label>
         <p class="msg msg--err" id="loginError" hidden></p>
         <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+        <button class="btn btn--ghost btn--sm" type="button" id="reconfig" hidden>Cambiar token o contraseña</button>
       </form>
 
-      <details class="help">
-        <summary>¿Cómo consigo la clave? (solo la primera vez)</summary>
+      <details class="help" id="tokenHelp" hidden>
+        <summary>¿Cómo consigo el token?</summary>
         <ol>
           <li>Entra en GitHub con la cuenta <strong>makeweb2</strong> y abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Crear token</a>.</li>
           <li>Ponle un nombre (p. ej. <em>Panel web</em>) y una caducidad.</li>
@@ -97,6 +102,6 @@
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <div class="loading" id="loading" hidden><span class="spinner"></span><p id="loadingText">Cargando…</p></div>
 
-  <script type="module" src="admin.js?v=2"></script>
+  <script type="module" src="admin.js?v=3"></script>
 </body>
 </html>
